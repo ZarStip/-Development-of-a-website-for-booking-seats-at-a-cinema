@@ -39,7 +39,8 @@ CREATE TABLE users (
     phone         VARCHAR(100) NOT NULL UNIQUE,
     last_name     VARCHAR(100) NOT NULL,
     first_name    VARCHAR(100) NOT NULL,
-    middle_name   VARCHAR(100)
+    middle_name   VARCHAR(100),
+    photo_url     VARCHAR(255)
 );
 CREATE UNIQUE INDEX ux_users_email_lower ON users (LOWER(email));
 CREATE TABLE clients (
@@ -86,14 +87,16 @@ CREATE TABLE directors (
     last_name   VARCHAR(100) NOT NULL,
     first_name  VARCHAR(100) NOT NULL,
     middle_name VARCHAR(100),
-    description TEXT NOT NULL
+    description TEXT NOT NULL,
+    photo_url   VARCHAR(255)
 );
 CREATE TABLE actors (
     id          SERIAL PRIMARY KEY,
     last_name   VARCHAR(100) NOT NULL,
     first_name  VARCHAR(100) NOT NULL,
     middle_name VARCHAR(100),
-    description TEXT NOT NULL
+    description TEXT NOT NULL,
+    photo_url   VARCHAR(255)
 );
 CREATE TABLE film_genres (
     genre_id INT NOT NULL REFERENCES genres (id) ON DELETE CASCADE,
